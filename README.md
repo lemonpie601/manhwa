@@ -1,7 +1,9 @@
-# 만화상징사 중간 벼락치기
+# 만화 벼락치기 (중간 · 기말)
 
 ## 폴더
-- `public/` 화면 (index.html, 원본 PDF)
+- `public/index.html` 첫 화면: 중간/기말 중 고르기
+- `public/mid/` 만화상징사 중간 벼락치기 (index.html, 원본 PDF)
+- `public/final/` 만화미술사 기말 벼락치기 (index.html, 원본 PDF)
 - `worker/` AI 호출을 대신하는 서버 코드 (키는 여기서만 씀)
 - `functions/` Pages로 만들었을 때 쓰는 입구 (worker 코드를 그대로 씀)
 - `wrangler.jsonc` Workers로 만들었을 때 쓰는 설정
