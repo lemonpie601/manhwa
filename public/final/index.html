@@ -490,7 +490,7 @@ textarea::placeholder{color:var(--ink-3)}
     <nav class="tabs hscroll" role="tablist" aria-label="메뉴">
       <button role="tab" data-tab="sum" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></svg><span>요약</span></button>
       <button role="tab" data-tab="quiz" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span>기출</span></button>
-      <button role="tab" data-tab="exam" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>실전 30</span></button>
+      <button role="tab" data-tab="exam" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>실전 60</span></button>
       <button role="tab" data-tab="gen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 8c-2.8 0-4 2-4 4s1.2 4 4 4c4 0 6-8 10-8 2.8 0 4 2 4 4s-1.2 4-4 4c-4 0-6-8-10-8z"/></svg><span>무한 문제</span></button>
       <button role="tab" data-tab="essay" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg><span>서술형</span></button>
       <button role="tab" data-tab="src" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span>원본</span></button>
@@ -508,7 +508,7 @@ textarea::placeholder{color:var(--ink-3)}
   <!-- 기출 연습 -->
   <section class="view" id="v-quiz" hidden>
     <div class="panel">
-      <div class="eyebrow">기말 객관식 문항 종합본 30문항 (9~11주차)</div>
+      <div class="eyebrow">기출 60문항 · 9~11주차 종합본 30 + 13주차 온라인 퀴즈 30</div>
       <h2>기출 연습</h2>
       <p class="lead">고르면 바로 채점돼요. 틀린 문제는 ‘오답만’에 모입니다.</p>
     </div>
@@ -521,7 +521,7 @@ textarea::placeholder{color:var(--ink-3)}
     <div id="qBody" class="stack"></div>
   </section>
 
-  <!-- 실전 30 -->
+  <!-- 실전 60 -->
   <section class="view" id="v-exam" hidden>
     <div id="examBody" class="stack"></div>
   </section>
@@ -531,7 +531,7 @@ textarea::placeholder{color:var(--ink-3)}
     <div class="panel">
       <div class="eyebrow">기출 변형 위주 · 다 풀면 알아서 계속 생겨요</div>
       <h2>무한 실전 문제</h2>
-      <p class="lead" style="margin-bottom:20px">객관식이 기출 30문항에서 나오니까, Claude가 기출을 표현만 바꾸거나 옳은 것/옳지 않은 것을 뒤집은 변형 문제를 계속 만들어요. 남은 문제가 2개가 되면 다음 묶음을 미리 만들어 둡니다.</p>
+      <p class="lead" style="margin-bottom:20px">객관식이 기출 60문항에서 나오니까, Claude가 기출을 표현만 바꾸거나 옳은 것/옳지 않은 것을 뒤집은 변형 문제를 계속 만들어요. 남은 문제가 2개가 되면 다음 묶음을 미리 만들어 둡니다.</p>
       <div class="lbl" style="margin-bottom:16px">범위<div class="wkpick" id="genWeeks"></div></div>
       <div class="form">
         <label for="genMode">출제 방식<select id="genMode">
@@ -640,7 +640,37 @@ const QUIZ = [
 ["w11", "", "슈퍼맨 권리를 넘긴 작가들이 수십 년 뒤 되찾은 것에 대한 설명으로 옳은 것은?", ["공개 캠페인과 합의로 연금과 ‘만든 이’ 이름 표기를 얻었지만, 권리는 되찾지 못했다", "법정에서 이겨 인물의 저작권을 되찾았다", "아무것도 되찾지 못했다", "출판사를 사들여 권리를 되찾았다"], 0, "1975 동료 작가들의 공개 캠페인 → 평생 연금 + 모든 작품에 ‘만든 이’ 이름. 권리는 돌아오지 않음.", "연금 액수는 자료마다 연 2만 달러 / 연 3만 5천 달러로 다름. 둘 다 둠."],
 ["w11", "", "출판사의 주문을 받아 여러 작가가 나눠 이야기 한 편을 납품하던 공방(스튜디오) 제작에 대한 설명으로 옳지 않은 것은?", ["매달 채워야 할 쪽수가 많았다는 조건과 관련된다", "글 · 밑그림 · 펜선 · 글자 등 여러 손이 한 쪽을 거쳤다", "어느 공방이든 똑같이 다섯 단계로 나눴다는 문서가 남아 있다", "표지에 남은 이름과 실제로 그린 손이 다를 수 있다"], 2, "일을 나눴다는 것은 기록이지만, ‘정확히 다섯 공정’이라고 적은 문서는 스튜디오마다 다르고 많지 않아 다섯 단계 정리는 해석 등급.", ""],
 ["w11", "", "박쥐 히어로의 계약에서, 캐릭터 권리는 출판사에 넘기면서도 계약서에 자기 이름만 ‘만든 이’로 표기되도록 넣어 이름을 지킨 그림 작가는 누구인가?", ["빌 핑거", "밥 케인", "조 슈스터", "윌 아이스너"], 1, "케인(그림) = 권리 ✕ · 이름 ○(계약으로 단독 표기). 핑거(글) = 권리 ✕ · 이름 ✕ → 2015 회복.", ""],
-["w11", "", "원고를 납품하는 공방을 운영했고, 일요 신문 속 16쪽 코믹북 부록을 만들었으며, 작법 책에서 만화를 ‘연속 예술’이라 부른 작가는 누구인가?", ["제리 시겔", "빌 핑거", "밥 케인", "윌 아이스너"], 3, "아이스너: 스튜디오 → 『더 스피릿』 부록(작가 소유) → 1985 『만화와 연속 예술』.", "‘연속 예술’ 이름표는 지금 붙인 것. 4·9·10주차 연속 장면이 만화와 이어졌다는 증거는 확인하지 못함."]
+["w11", "", "원고를 납품하는 공방을 운영했고, 일요 신문 속 16쪽 코믹북 부록을 만들었으며, 작법 책에서 만화를 ‘연속 예술’이라 부른 작가는 누구인가?", ["제리 시겔", "빌 핑거", "밥 케인", "윌 아이스너"], 3, "아이스너: 스튜디오 → 『더 스피릿』 부록(작가 소유) → 1985 『만화와 연속 예술』.", "‘연속 예술’ 이름표는 지금 붙인 것. 4·9·10주차 연속 장면이 만화와 이어졌다는 증거는 확인하지 못함."],
+["w13", "1교시", "개화기에 그림이 인쇄 지면 안으로 들어올 수 있었던 조건으로 수업에서 제시한 네 가지에 해당하지 않는 것은?", ["신문 한 부 값만 치르면 그림이 딸려 오는 값의 구조가 있었다", "연활자 인쇄와 석판 인쇄가 들어와 같은 그림을 수천 장 찍을 수 있게 되었다", "국한문 혼용과 한글 전용 지면이 늘어 읽는 사람의 폭이 넓어졌다", "만화를 전문으로 다루는 잡지가 창간되어 작가에게 고료를 지급했다"], 3, "개화기 지면의 조건은 인쇄 기술, 문자 환경, <b>여론의 자리</b>, 값 네 가지다. 만화 전문 잡지와 고료는 조건에 없고, 이 시기 그림은 작품이 아니라 지면의 일부로 유통되었다.", "부정형 문항. 1~3번 보기는 모두 자료의 네 조건 중 일부다."],
+["w13", "1교시", "1909년 대한민보 창간호 지면에 실린 이도영의 삽화에 대한 설명으로 옳은 것은?", ["여러 칸을 이어 사건이 전개되는 과정을 보여 준다", "기사와 분리된 별면에 실려 독립된 작품으로 유통되었다", "한 칸 안에서 뜻이 완결되고, 시간은 그림 바깥의 글이 맡는다", "독자가 그림을 보기 위해 신문값과 별도로 값을 치렀다"], 2, "대한민보 삽화는 <b>한 칸</b>짜리 의견 그림으로, 뜻이 한 칸 안에서 완결되고 시간은 그림 바깥의 글이 맡는다. 기사와 같은 면에 놓여 신문값에 딸려 왔다.", ""],
+["w13", "1교시", "1913년 『붉은저고리』 창간호에 실린 「다음엇지」에 대한 설명으로 옳지 않은 것은?", ["창간호에 실린 4칸 만화이며 첫 회 부제는 '대길이네 개와 담비'다", "작가의 이름이 지면에 실려 있어 작가를 특정할 수 있다", "대사 없이 동작만으로 웃음을 만드는 무언극에 가깝다", "칸을 세로로 길게 눈 목(目) 자 모양으로 쌓는 배치를 쓴다"], 1, "「다음엇지」는 <b>작가 미상</b>이다. 자료는 “작가는 알려져 있지 않다”, 정리표는 “작가가 적히지 않음”이라고 한다.", "“옳지 않은 것”을 고르는 문항이다."],
+["w13", "1교시", "당대에 쓰인 말과 그것이 가리킨 것을 짝지은 내용으로 옳은 것은?", ["만문만화 — 한 칸으로 끝나는 정치 풍자 그림", "해화(諧畵) — 글에 딸려 붙은 그림", "삽화 — 우스개를 담은 그림", "다음엇지 — 다음이 궁금해지도록 이어지는 그림"], 3, "<b>다음엇지</b>는 ‘다음은 어찌 되는가’라는 뜻으로, 다음이 궁금해지도록 이어지는 그림(연속 만화·연재)을 가리킨다. 만문만화는 글과 그림을 함께 짠 것, 해화는 우스개 그림, 삽화는 글에 딸린 그림이다.", ""],
+["w13", "1교시", "1913년 잡지의 4칸과 1920년 동아일보의 4칸에 대해 이 수업이 요구하는 서술 방식은?", ["나타났다가 끊겼다가 다시 나타났다고 쓴다", "두 지면이 서로 영향을 주고받았다고 쓴다", "한 칸에서 네 칸으로 발전했다고 쓴다", "네 칸이 한 칸을 대체했다고 쓴다"], 0, "4칸은 1913년 『붉은저고리』에 쓰이고 한동안 끊겼다가 1920년 동아일보에 다시 나타난다. 그래서 ‘발전했다’가 아니라 <b>나타났다가 끊겼다가 다시 나타났다</b>고 쓴다.", ""],
+["w13", "1교시", "1920년대 초 김동성이 동아일보에 「만화 그리는 법」을 연재한 사실에서 읽어 낼 수 있는 것으로 가장 적절한 것은?", ["독자가 만화 기법에 대한 학술적 관심을 보였다", "신문사가 만화 연재를 줄이려 했다", "작가를 지면이 직접 길러야 할 만큼 그릴 사람이 적었다", "만화 교육 기관이 이미 자리 잡고 있었다"], 2, "「만화 그리는 법」을 기사로 싣는다는 것은 만화를 그릴 사람이 적어 <b>지면이 작가를 직접 길러야</b> 했다는 뜻이다. 같은 시기 신문들의 현상 공모도 같은 흐름이다.", ""],
+["w13", "1교시", "1924년 조선일보에 연재된 「멍텅구리 헛물켜기」에서 고정 인물이 반복 등장한 것을 산업 쪽에서 설명한 내용으로 가장 적절한 것은?", ["검사 기준이 고정 인물을 요구했기 때문이다", "새 설정을 매번 설명하지 않아도 되어 다음 호를 사게 만드는 값싼 방법이었다", "인쇄 비용을 줄이기 위해 같은 그림을 재사용한 것이다", "작가의 그림 실력을 과시하기 위한 선택이었다"], 1, "고정 인물은 새 설정을 매번 설명하지 않아도 되어 <b>다음 호를 사게 만드는 가장 값싼 방법</b>이었다. 자료는 캐릭터를 예술적 선택이기 전에 유통의 선택이라고 정리한다.", ""],
+["w13", "1교시", "만문만화를 한 칸 시사만화와 구분하는 기준으로 옳은 것은?", ["글 작가와 그림 작가가 나뉘어 공동으로 제작한다", "그날의 정치 사건만을 소재로 삼는다", "그림과 맞먹는 분량의 산문이 그림과 나란히 놓이고, 글과 그림을 한 사람이 함께 짠다", "글이 그림의 설명 역할을 맡고 분량이 짧다"], 2, "만문만화는 그림과 맞먹는 분량의 <b>산문</b>이 그림과 나란히 놓이고, 글과 그림을 한 사람이 함께 쓴다. 글·그림 분업 체제와 정반대 방향이다.", ""],
+["w13", "1교시", "해방 이후부터 전쟁 시기까지의 인쇄 조건이 화면에 남긴 결과로 옳은 것은?", ["제본이 두꺼워져 장편 연재가 가능해졌다", "값싼 종이에서는 가는 선이 번지므로 굵고 단순한 선이 유리했다", "컬러 인쇄가 보급되어 명암 표현의 폭이 넓어졌다", "종이 사정이 좋아져 한 쪽에 들어가는 칸 수가 늘었다"], 1, "해방 후 값싼 종이에서는 가는 선이 번지므로 <b>굵고 단순한 선</b>이 유리했다. 이 선택은 취향이 아니라 인쇄 조건의 결과다.", ""],
+["w13", "1교시", "1955년부터 이어진 「고바우 영감」에서 글이 적고 뜻을 상황 배치에 숨긴 이유로 수업에서 제시한 것은?", ["독자가 글을 읽지 못했기 때문이다", "작가가 대사 쓰기를 어려워했기 때문이다", "네 칸 형식이 대사를 금지했기 때문이다", "지면이 작고 인쇄가 거칠었으며, 직접 진술이 검사와 압력의 표적이 되었기 때문이다"], 3, "지면이 작고 인쇄가 거칠며, <b>직접 진술은 검사와 압력의 표적</b>이 되었다. 그래서 뜻을 상황 배치에 숨겼고, 간접 화법은 미학이면서 생존 방식이었다.", ""],
+["w13", "2교시", "대본소 체제에서 작가가 '더 좋게'가 아니라 '더 많이'라는 전략을 택하게 된 구조적 이유로 가장 적절한 것은?", ["독자가 짧은 작품만 빌려 갔기 때문이다", "출판사가 원고를 한 번에 사들여 판매량과 작가 수입이 끊어져 있었기 때문이다", "가게가 작가에게 직접 대여료를 나누어 주었기 때문이다", "작가가 작품의 완성도보다 속도를 선호했기 때문이다"], 1, "출판사가 원고를 한 번에 사들여 판매량과 수입이 <b>끊어져</b> 있었다. 많이 빌려 가도 몫이 늘지 않으니 편수를 늘려 수입을 맞추는 쪽이 된다.", ""],
+["w13", "2교시", "도구 ⑱(판매 · 광고 · 라이선스)로 대본소 체제를 읽을 때 옳은 설명은?", ["독자의 대여료가 출판사와 작가에게 나누어 지급되었다", "세 수익 유형이 모두 막혀 작품 한 편의 성공이 다음 작품의 조건을 바꾸지 못했다", "광고 수익이 가장 크게 작동해 작가 수입을 보전했다", "라이선스 수익이 일찍 자리 잡아 캐릭터 상품이 활발했다"], 1, "대본소에서는 판매·광고·라이선스 <b>세 유형이 모두 막혀</b> 한 편의 성공이 다음 작품의 조건을 바꾸지 못한다. 대여료는 가게가 갖고 광고와 라이선스는 거의 없었다.", ""],
+["w13", "2교시", "1959년 「라이파이」에서 칸의 크기를 들쭉날쭉하게 바꿔 속도감을 만든 것을 조건으로 설명한 내용은?", ["색과 인쇄 품질을 쓸 수 없을 때 속도를 만들 수 있는 거의 유일한 수단이었기 때문이다", "작가가 새로운 연출 실험을 시도한 개인적 선택이었다", "잡지 편집부가 칸 수를 제한했기 때문이다", "검사 기준이 균일한 칸을 금지했기 때문이다"], 0, "칸 크기를 바꿔 속도를 만드는 방법은 색과 인쇄 품질을 쓸 수 없을 때 남는 <b>거의 유일한 수단</b>이다. 자료는 이를 조건의 결과로 설명한다.", ""],
+["w13", "2교시", "검사 체제가 정한 제작 기준(종이 · 판형 · 편수 · 쪽수)과 그 결과를 짝지은 내용으로 옳지 않은 것은?", ["쪽수를 권당 130쪽에서 50쪽대로 — 한 권이 짧아져 사건을 압축해야 한다", "종이를 선화지에서 갱지로 — 선이 번져 가는 선을 쓸 수 없다", "편수를 무제한에서 상·중·하 3권으로 — 길게 끌던 이야기를 세 권 안에 끝내야 한다", "판형을 국판에서 4×6배판으로 — 한 칸이 커지고 한 쪽의 칸 수가 줄어든다"], 0, "자료의 표는 쪽수를 <b>권당 50쪽대에서 130쪽 이상</b>으로 바꾼 것으로, 한 권을 채우려 늘어지는 장면이 생긴다. 보기는 방향과 결과가 모두 거꾸로다.", "“옳지 않은 것”을 고르는 문항이다. 보기는 50→130의 방향을 뒤집어 놓았다."],
+["w13", "2교시", "도구 ㉛(어떤 검사를 통과해야 했는가)과 관련해, 자기검열이라는 말의 정확한 뜻으로 가장 적절한 것은?", ["작가가 검사 기관에 미리 원고를 보여 주는 절차", "사후 검사에서 연령 등급 표시를 스스로 붙이는 일", "검사 기관이 지운 내용을 작가가 다시 그려 넣는 것", "작가가 검사 기준을 미리 계산해 아예 그리지 않는 일이며, 그렇게 그려지지 않은 것은 자료로 남지 않아 확인할 수 없다는 것"], 3, "<b>자기검열</b>은 작가가 검사 기준을 미리 계산해 아예 그리지 않는 것이다. 지워진 것은 자료로 남지만 그리지 않은 것은 남지 않으므로 없음은 증거가 되지 않는다.", ""],
+["w13", "2교시", "1972년 일간스포츠에 연재된 「임꺽정」이 보여 주는 산업 쪽 구조로 가장 적절한 것은?", ["작가의 야심이 먼저 있었고 그 뒤에 성인 독자가 생겨났다", "단행본 판매가 늘어 신문 연재가 뒤따라 생겼다", "검사 기준이 완화되어 신문만화의 분량이 자유로워졌다", "성인 독자를 겨냥한 새 지면이 먼저 생기면서 칸 수 제한이 풀렸고, 그 위에서 극화 형식이 가능해졌다"], 3, "성인 독자를 겨냥한 <b>새 지면이 먼저</b> 생기면서 칸 수 제한이 풀렸고, 그 위에서 극화 형식이 가능해졌다. 성인 만화는 작가의 야심만으로 생기지 않았다.", ""],
+["w13", "2교시", "1970년대에 명랑만화가 자리 잡은 조건으로 수업에서 제시한 것에 해당하지 않는 것은?", ["어린이 독자가 가장 두꺼웠고 학교와 가정이 구매를 결정했다", "적은 선으로도 또렷해 단색 인쇄에서 손해가 적었다", "성인 주간지가 명랑만화를 전담 지면으로 제공했다", "폭력과 선정 표현이 막히고 웃음과 교훈은 통과하기 쉬웠다"], 2, "명랑만화의 조건 넷은 검사 기준, 어린이 독자, 지면(어린이 월간지·대본소), 인쇄다. <b>성인 주간지</b>의 전담 지면은 조건이 아니며, 성인 지면의 유머만화는 별개로 다룬다.", "부정형 문항. 성인 주간지는 「고인돌」 같은 성인 유머만화의 지면이다."],
+["w13", "2교시", "박수동 「고인돌」이 성인 주간지 『선데이서울』에 실렸다는 사실에서 끌어내는 결론으로 가장 적절한 것은?", ["둥글고 단순한 형태는 어린이용의 표시가 아니며, 그림체로 대상 독자를 판별할 수 없다", "주간지가 어린이 독자를 새로 확보했다", "성인 독자도 어린이 만화를 즐겨 읽었다", "명랑만화가 1970년대에 모든 장르를 대체했다"], 0, "둥글고 단순한 형태는 어린이용의 표시가 아니다. 같은 형태가 성인 지면에서 다른 내용을 담으므로 <b>지면과 값의 자리</b>로 대상 독자를 판별한다.", ""],
+["w13", "2교시", "1982년 창간한 월간 『보물섬』이 산업 구조에 가져온 변화로 옳은 것은?", ["작가가 직접 독자에게 책을 판매하는 구조가 자리 잡았다", "판매 · 광고 · 라이선스 세 줄의 수익이 처음으로 동시에 작동하게 되었다", "대본소 유통이 완전히 사라졌다", "연재가 끝난 작품은 단행본으로 묶이지 않았다"], 1, "『보물섬』은 잡지 판매, 단행본 판매, 광고, 캐릭터 라이선스 자리까지 열어 <b>세 줄이 처음으로 동시에</b> 작동하게 했다. 대본소 유통이 완전히 사라졌다는 말은 자료에 없다.", ""],
+["w13", "2교시", "1985년부터 1987년까지 발행된 동인지 『아홉 번째 신화』와 순정 전문지의 관계에 대해 이 수업이 요구하는 서술은?", ["1997년 창간한 잡지 『나인』이 만화동호회 '나인'의 후신이라고 쓴다", "동인지의 반응이 순정만화 전용 지면에 대한 수요를 드러냈다는 점까지 쓰고, 그 뒤의 연결은 확인하지 못했다고 쓴다", "동인 작가들이 그대로 『르네상스』로 옮겨 가 전문지를 만들었다고 쓴다", "동인지는 비매품이므로 산업사에서 다루지 않는다고 쓴다"], 1, "동인지의 반응이 순정 전용 지면 수요를 드러냈다는 데까지만 쓴다. 동인 작가의 이동이나 『나인』과의 연결은 자료가 말하지 않으므로 <b>확인하지 못했다</b>고 쓴다.", ""],
+["w13", "3교시", "1990년대 출판만화의 '세 번 파는 체제'에서 구조적 모순이 생긴 지점은?", ["도서대여점 이용이 작가 수입과 끊어져 있는데, 1990년대 후반 독자가 가장 많이 이용한 통로가 그곳이었다", "잡지와 단행본의 독자가 서로 겹치지 않았다", "단행본이 잡지보다 먼저 출간되어 연재의 의미가 없어졌다", "잡지 연재의 고정 원고료가 단행본 인세보다 적었다"], 0, "①잡지와 ②단행본은 작가 수입과 이어지는데 ③<b>도서대여점</b>은 끊어져 있고, 1990년대 후반 독자가 가장 많이 이용한 통로가 ③이었다. 많이 읽히는 것과 많이 팔리는 것이 갈라진다.", ""],
+["w13", "3교시", "일본 만화의 유입을 서술하는 방식으로 이 수업이 요구하는 것은?", ["해적판 유통은 기록이 없으므로 서술하지 않는다고 쓴다", "일본 만화가 들어오지 않았으면 성장도 없었다고 쓴다", "값싼 작품이 대량으로 공급되었고, 독자의 눈높이가 올라갔고, 국내 작가의 원고료는 오르지 못했다는 세 가지가 동시에 일어났다고 쓴다", "일본 만화 때문에 한국 만화가 죽었다고 쓴다"], 2, "서술은 ‘죽였다’도 ‘없었으면 성장도 없었다’도 아니라 <b>세 가지 동시 발생</b>이다. 값싼 공급, 눈높이 상승, 원고료 정체가 함께 일어났다.", ""],
+["w13", "3교시", "세계저작권협약(1987년 가입)과 베른협약(1996년 가입) 이후 수입 구조에 나타난 변화로 옳은 것은?", ["국내 작가의 지면이 줄어들고 비교 기준도 낮아졌다", "판권료가 면제되어 수입 작품의 종수가 크게 늘었다", "수입작이 사라지고 국내 작품만 잡지에 실리게 되었다", "판권료 부담으로 콘텐츠 단가가 올라가면서 검증된 인기작 중심으로 수입이 집중되었다"], 3, "정식 수입은 판권료를 치러야 해서 콘텐츠 단가가 올라가고, 그러자 <b>검증된 인기작</b> 중심으로 수입이 집중되었다. 국내 작가는 지면이 늘었으나 비교 기준도 높아졌다.", ""],
+["w13", "3교시", "1990년대 말 출판만화 쇠퇴의 조건으로 수업에서 제시한 다섯 가지에 해당하지 않는 것은?", ["1997년 외환위기로 출판사 자금이 끊기고 신규 투자가 멈췄다", "가정용 초고속 인터넷이 깔리고 스캔본이 돌면서 잡지를 살 이유가 줄어들었다", "작가들이 집단으로 연재를 중단하는 파업이 일어났다", "1997년 청소년보호법 시행으로 심의 방식이 바뀌고 팔 자리가 줄어들었다"], 2, "쇠퇴의 조건 다섯은 청소년보호법, 외환위기, 도서대여점, 초고속 인터넷·스캔본, 게임·인터넷이다. <b>작가 파업</b>은 자료에 없다.", "부정형 문항. 다섯 조건 중 어느 것이 더 크게 작용했는지는 확인되지 않았다."],
+["w13", "3교시", "종이에서 여백은 쪽수를 늘려 종이값과 인쇄비가 되었다. 화면에서는 이것이 어떻게 달라지는지를 설명한 도구 ㉜(화면 사이 빈 공간이 얼마나 긴가)의 내용으로 가장 적절한 것은?", ["여백을 늘리면 화면에서도 비용이 비례해 늘어난다", "화면에서는 칸 간격이 인쇄 여백만큼 고정된다", "여백이 넓을수록 독자가 빨리 읽어 몰입이 깨진다", "빈 공간을 길게 넣어도 추가 비용이 거의 없고, 그 길이가 독자에게 미는 시간을 강제해 이야기의 시간이 된다"], 3, "화면에서는 빈 공간을 길게 넣어도 추가 비용이 거의 없고, 긴 여백이 독자에게 <b>미는 시간</b>을 강제해 이야기의 시간이 된다. 종이에서는 여백이 쪽수와 비용으로 이어졌다.", ""],
+["w13", "3교시", "2003년 다음 만화속세상에 연재된 강풀 「순정만화」를 서술할 때 주의할 점으로 옳은 것은?", ["연재가 시작된 달까지 자료가 일치해 월 단위로 적을 수 있다", "긴 이야기를 세로 화면에 올려도 독자가 따라온다는 것이 확인되었고, 뒤이어 다른 포털도 만화 지면을 열었다", "한 회가 그 회 안에서 끝나는 짧은 이야기였다", "이 작품에서 한국 웹툰이 시작되었다고 쓰는 것이 정확하다"], 1, "확인된 것은 긴 이야기를 세로 화면에 올려도 독자가 따라온다는 사실이고, 이 확인이 다른 포털의 만화 지면 개설을 이끌었다. ‘한국 웹툰의 시작’이라 쓰지 않고 <b>연도까지만</b> 적는다.", "자료마다 연재 시작 월이 갈려서 월 단위로 적지 않는다."],
+["w13", "3교시", "웹툰 유료화가 어려웠던 이유와 그에 대한 절충안을 설명한 내용으로 옳은 것은?", ["독자가 값을 내는 데 거부감이 없어 전면 유료 플랫폼이 표준이 되었다", "작가는 유료 전환으로 노출과 수입을 동시에 늘릴 수 있었다", "2013년 공개된 네이버웹툰 PPS는 광고 수익만을 작가와 나누는 제도였다", "플랫폼은 무료 독자 수 자체가 광고 상품이어서 전면 유료 대신 일부 유료를 택했고, '기다리면 무료'가 널리 쓰이는 방식이 되었다"], 3, "무료 독자 수 자체가 광고 상품이라 플랫폼은 전면 유료 대신 <b>일부 유료</b>를 택했다. ‘기다리면 무료’가 독자 수와 값을 함께 챙기는 절충으로 널리 쓰인다.", ""],
+["w13", "3교시", "도구 ㉚(이 화면의 값을 누가 치르는가)과 관련해, 회차 결제 체제가 잡지 체제와 결정적으로 달라진 지점은?", ["구매 결정이 서점이라는 이야기 바깥에서 일어나게 되었다", "서사의 절정과 상거래의 절정이 같은 좌표에 놓여, 끊는 자리를 정하는 판단에 이야기의 논리와 판매의 논리가 함께 들어온다", "이야기가 가장 궁금해지는 지점에서 한 회를 끊는다는 원칙이 사라졌다", "작가가 끊는 자리를 정할 수 없게 되었다"], 1, "회차 결제 체제에서는 끊는 자리에 결제 버튼이 놓여 <b>서사의 절정과 상거래의 절정이 같은 좌표</b>에 놓인다. 그래서 끊는 판단에 이야기의 논리와 판매의 논리가 함께 들어온다.", ""],
+["w13", "3교시", "2000년대 초 「스노우캣」 「마린블루스」 「파페포포 메모리즈」처럼 개인 자리에서 연재되던 단계에 대한 설명으로 옳지 않은 것은?", ["다음 화면이 보이지 않는 밀기(㉙)와 빈 공간의 길이로 시간을 만드는 여백(㉜)을 연출에 적극적으로 활용한 긴 이야기였다", "화면으로 연재해도 사람이 모인다는 것과, 값을 받는 길이 그림 밖에 있을 수 있다는 것을 증명했다", "종이책으로 옮겨도 손실이 거의 없어 단행본이 잘 팔렸다", "개인 홈페이지와 게시판이 지면을 대신했고 통신 서비스도 통로가 되었다"], 0, "이 단계는 ‘웹에 올린 만화’였고 밀기와 여백을 연출에 쓰지 않았으며, 종이책으로 옮겨도 손실이 거의 없었다. 그래서 <b>밀기·여백을 적극 활용</b>했다는 설명이 틀리다.", "“옳지 않은 것”을 고르는 문항이다."],
+["w13", "3교시", "웹툰 제작에 생성형 AI가 닿는 지점과 관련해, 현재 '확인되는 것'에 해당하는 내용은?", ["독자가 AI 사용 여부에 따라 소비를 바꾼다는 정량 자료가 확보되어 있다", "작가 수와 일자리가 실제로 줄었다는 확정된 통계가 나와 있다", "제작비 절감분이 작가 수입으로 돌아간다는 사실이 조사로 확인되었다", "사업체의 생성형 도구 활용 의향이 작가 개인보다 뚜렷하게 높게 조사되었고, 플랫폼이 AI 사용 표시 정책을 도입하기 시작했다"], 3, "확인되는 것은 사업체의 <b>생성형 도구 활용 의향</b>이 작가 개인보다 높게 조사된 것과 플랫폼의 AI 표시 정책 도입이다. 나머지 세 보기는 자료가 확인되지 않은 것으로 분류한 항목이다.", ""]
 ].map((r,i)=>({id:r[0]+"-"+i,w:r[0],part:r[1],q:r[2],o:r[3],a:r[4],ex:r[5]||"",warn:r[6]||""}));
 
 const ESSAYS = [
@@ -802,7 +832,7 @@ function sectionHTML(s){
 }
 function renderRules(){
   return `<div class="panel"><div class="eyebrow">모든 주차 공통</div><h2>시험 규칙</h2>
-    <p class="lead" style="margin-bottom:20px">객관식은 <b>9~11주차 문항 종합본 30문항</b>에서 나와요. ‘실전 30’ 탭에서 시험처럼 풀 수 있어요. <b>12주차 3교시(지금과 앞으로)는 범위에서 빠졌어요.</b></p>
+    <p class="lead" style="margin-bottom:20px">객관식은 <b>9~11주차 종합본 30문항 + 13주차 온라인 퀴즈 30문항</b>에서 나와요. ‘실전 60’ 탭에서 시험처럼 풀 수 있어요. <b>12주차 3교시(지금과 앞으로)는 범위에서 빠졌어요.</b></p>
     <div class="rules">
       <div><b>근거 등급</b><mark>확인</mark> 지금 보이는 것<br><mark>기록</mark> 당시 문서로 전해진 것<br><mark>해석</mark> 이후 사람들의 설명</div>
       <div><b>엇갈림</b>자료끼리 다르면 고르지 않기. “자료A는 ○○, 자료B는 △△. 어느 쪽인지 우리는 확인하지 못했다.”</div>
@@ -812,7 +842,7 @@ function renderRules(){
   <div class="panel"><h3>도구 번호 한눈에</h3>${tableHTML([["번호", "질문", "주차"], ["⑪", "견줄 대상이 화면에 몇 개인가? (과장 · 대입 · 대비)", "9"], ["⑫", "이 화면에서 그릴 수 없었던 것은 무엇인가? (대상 · 모양 · 자리가 옮겨 감)", "9"], ["⑬", "이 장면과 다음 장면 사이에서 무엇을 버렸나? (간격 · 단위 · 글의 자리)", "9"], ["⑭", "같은 인물이 매주 같은 지면에 돌아오면, 독자는 다음 주 신문을 또 사는가", "10"], ["⑮", "움직임을 같은 시간 간격으로 잘라 같은 크기의 칸에 늘어놓았는가", "10"], ["⑯", "대사가 화면 어디에 놓였고, 그 자리가 어떤 이야기를 가능하게 하는가", "10"], ["⑰", "같은 원고를 여러 매체·지역에 팔 때 형식과 돈의 흐름은 어떻게 바뀌는가", "10"], ["⑱", "판매 수익·광고 수익·라이선스 수익을 누가, 무엇을 보고 냈는가", "10"], ["⑲", "인물이 다른 매체·물건으로 갈 때 그 자리에서 돈을 받는 쪽은 누구인가", "10"], ["⑳", "부수·판매와 평가·영향을 나눠 적었는가", "10"], ["㉑", "지면 ↔ 화면을 오갈 때 무엇이 그대로 가고, 바뀌고, 버려지는가", "10"], ["㉒", "제목·영화화·신문 연재·상품의 권리를 각각 누가 쥐었는가", "10"], ["㉓", "이야기가 매번 같은 순서로 흐르기 시작한 때, 어떤 조건이 바뀌었는가", "10"], ["㉔", "이 만화는 몇 쪽이었고, 얼마였고, 어디서 팔렸나? (판형 세 줄)", "11"], ["㉕", "이 계약은 작품의 가치가 생기기 전에 몫을 정했는가, 생긴 뒤에 정했는가? 무엇을 넘겼고 무엇이 남았나? (계약서의 한 줄)", "11"], ["㉖", "그 금지에 힘을 준 것은 법인가, 진열대인가, 독자인가, 동료의 지면인가? (금지의 힘)", "11"], ["㉗", "권리 · 물건(원화) · 이름(크레딧)은 각각 누구에게 있나? (장부에 두 줄 더하기)", "11"], ["㉖", "금지의 힘 + ‘재료’ 칸 — 막는 쪽은 누구인가: 법인가, 진열대인가, 독자인가, 재료인가", "12"], ["㉘", "매체 순환 구조 — 어느 매체가 다른 매체를 먹여 살리나, 어느 칸이 손해를 감수하나", "12"]])}</div>
   <div class="trap"><h4>범위 주의</h4>${ptsHTML([
     "12주차는 <b>1·2교시만</b>. 3교시 ‘지금과 앞으로’(30년의 숫자, 글로벌 시장, 한국 웹툰의 일본 내 성과, ㉙ 플랫폼의 문법, 전망)는 범위 제외.",
-    "객관식 30문항은 9·10·11주차 각 10문항. 12·13주차는 자료 요약과 ‘무한 문제’로 대비."])}</div>`;
+    "객관식은 9·10·11주차 각 10문항 + 13주차 온라인 퀴즈 30문항(1~3교시). 12주차는 자료 요약과 ‘무한 문제’로 대비."])}</div>`;
 }
 
 function renderSum(){
@@ -857,7 +887,7 @@ function renderCompress(body){
   else {
     const qs=QUIZ.filter(q=>wrongs.has(q.id));
     content = qs.length? qs.map(q=>`<p><b>${WK(q.w).no}주차</b> ${esc(q.q)}</p><ul><li>정답: <b>${esc(q.o[q.a])}</b></li>${answers[q.id]!==undefined&&answers[q.id]!==q.a?`<li>내가 고른 것: ${esc(q.o[answers[q.id]])}</li>`:""}${q.ex?`<li>${esc(q.ex)}</li>`:""}</ul>`).join("")
-      : `<p class="hint">아직 틀린 문제가 없어요. 기출이나 실전 30을 풀면 여기 모여요.</p>`;
+      : `<p class="hint">아직 틀린 문제가 없어요. 기출이나 실전 60을 풀면 여기 모여요.</p>`;
   }
   const aiKey="wrong:"+[...wrongs].sort().join(",");
   body.innerHTML=`<div class="panel"><div class="eyebrow">시험용으로 미리 줄여 둔 버전</div><h2>초압축</h2>
@@ -880,14 +910,14 @@ async function makeCompress(body,key){
   let ctx, qs;
   if(cmpScope==="wrong"){
     qs=QUIZ.filter(q=>wrongs.has(q.id));
-    if(!qs.length){st.className="status err";st.textContent="아직 틀린 문제가 없어요. 기출이나 실전 30을 먼저 풀어 보세요.";return;}
+    if(!qs.length){st.className="status err";st.textContent="아직 틀린 문제가 없어요. 기출이나 실전 60을 먼저 풀어 보세요.";return;}
     const ws=[...new Set(qs.map(q=>q.w))].map(WK); ctx=ws.map(weekText).join("\n");
   } else {
     const ws=cmpScope==="all"?WEEKS:[WK(cmpScope)]; ctx=ws.map(weekText).join("\n"); qs=QUIZ.filter(q=>ws.some(w=>w.id===q.w));
   }
   const lv=LEVELS[cmpLevel];
   const qlist=qs.map(q=>`[${WK(q.w).no}주차] ${q.q} → 정답: ${q.o[q.a]}${cmpScope==="wrong"&&answers[q.id]!==undefined&&answers[q.id]!==q.a?` (학생이 고른 오답: ${q.o[answers[q.id]]})`:""}`).join("\n");
-  const prompt=`너는 '만화미술사' 기말고사 벼락치기 조교다. 시험 객관식은 기말 객관식 종합본 30문항(9~11주차)이 그대로 또는 표현만 바뀌어 나오고, 12·13주차는 수업 자료에서 나온다. 학생이 시험 직전에 볼 초압축 요약을 써라.
+  const prompt=`너는 '만화미술사' 기말고사 벼락치기 조교다. 시험 객관식은 기말 객관식 종합본 30문항(9~11주차)과 13주차 온라인 퀴즈 30문항이 그대로 또는 표현만 바뀌어 나오고, 12주차는 수업 자료(1·2교시)에서 나온다. 학생이 시험 직전에 볼 초압축 요약을 써라.
 
 범위: 학생이 틀린 기출. 항목마다 '헷갈린 보기 ≠ 정답' 구별 포인트를 한 줄로. 마지막에 공통으로 헷갈리는 패턴 2~3줄.
 규칙: 수업 자료와 기출에 있는 내용만. 문장은 짧게, 명사형으로 끝내도 된다. 주차 제목은 **2주차** 처럼 굵게 한 줄로 쓰고 그 아래 - 목록. 다른 마크다운 제목은 쓰지 마라.
@@ -916,7 +946,7 @@ function qCard(q, opts){
   const w = WK(q.w);
   const div = document.createElement("article"); div.className="q";
   const num = opts.num?`<span class="tag">${opts.num}</span>`:"";
-  div.innerHTML = `<div class="meta">${num}<span class="tag">${w?w.no+"주차":""}${q.part?" · "+q.part:""}</span>${q.ai?'<span class="tag ai">AI 출제</span>':""}${q.warn&&!q.ai&&mode!=="exam"?'<span class="tag warn">자료와 충돌</span>':""}</div>
+  div.innerHTML = `<div class="meta">${num}<span class="tag">${w?w.no+"주차":""}${q.part?" · "+q.part:""}</span>${q.ai?'<span class="tag ai">AI 출제</span>':""}${q.warn&&!q.ai&&mode!=="exam"?'<span class="tag warn">주의</span>':""}</div>
    <p class="stem">${esc(q.q)}</p>
    <div class="opts">${q.o.map((o,i)=>{
      let cls="";
@@ -974,7 +1004,7 @@ function qPool(){
   return p;
 }
 function renderQChips(){
-  const items = [["all","전체",QUIZ.length],["todo","안 푼 것",QUIZ.filter(q=>!(q.id in answers)).length],...WEEKS.map(w=>[w.id,w.no+"주차",QUIZ.filter(q=>q.w===w.id).length]).filter(x=>x[2]>0),["wrong","오답만",wrongs.size],...(QUIZ.some(q=>q.warn)?[["warn","자료와 충돌",QUIZ.filter(q=>q.warn).length]]:[])];
+  const items = [["all","전체",QUIZ.length],["todo","안 푼 것",QUIZ.filter(q=>!(q.id in answers)).length],...WEEKS.map(w=>[w.id,w.no+"주차",QUIZ.filter(q=>q.w===w.id).length]).filter(x=>x[2]>0),["wrong","오답만",wrongs.size],...(QUIZ.some(q=>q.warn)?[["warn","주의",QUIZ.filter(q=>q.warn).length]]:[])];
   $("#qChips").innerHTML = items.map(([k,l,n])=>`<button class="chip" aria-pressed="${k===qFilter}" data-k="${k}">${l}<span class="cnt">${n}</span></button>`).join("");
   $("#qChips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{qFilter=c.dataset.k;store.set("qf",qFilter);qOrder=null;qIdx=0;renderQuiz()});
 }
@@ -1025,12 +1055,12 @@ document.querySelectorAll("#v-quiz .seg button").forEach(b=>b.onclick=()=>{qView
 $("#qShuffle").onclick=()=>{qOrder=shuffle(qPool().map(q=>q.id));qIdx=0;renderQuiz()};
 $("#qReset").onclick=()=>{qPool().forEach(q=>delete answers[q.id]);qOrder=null;qIdx=0;saveQ();renderQuiz()};
 
-/* ================= 실전 30 ================= */
+/* ================= 실전 60 ================= */
 let exam = store.get("exam",null); // {ids,ans,start,end,submitted,idx}
 let examTimer=null, examConfirm=false, examReviewAll=false;
 function saveExam(){store.set("exam",exam)}
 function buildExam(mode){
-  const N=Math.min(30,QUIZ.length); let ids;
+  const N=QUIZ.length; let ids;
   if(mode==="random"){ ids=shuffle(QUIZ).slice(0,N).map(q=>q.id); }
   else {
     const groups=WEEKS.map(w=>QUIZ.filter(q=>q.w===w.id));
@@ -1047,11 +1077,11 @@ function renderExam(){
   const body=$("#examBody"); body.innerHTML="";
   const hist=store.get("examHist",[]);
   if(!exam){
-    body.innerHTML=`<div class="panel"><div class="eyebrow">시험 그대로</div><h2>실전 30문항</h2>
-      <p class="lead">기출 30문항을 시험처럼 풉니다. 제출하기 전에는 정답을 보여 주지 않아요. 틀린 문제는 자동으로 ‘오답만’에 들어갑니다.</p>
-      <div class="row" style="margin-top:20px"><button class="btn pri" data-start="ratio">30문항 순서대로</button><button class="btn" data-start="random">30문항 섞어서</button></div>
-      <p class="hint" style="margin-top:14px">9주차 10 · 10주차 10 · 11주차 10. 12·13주차는 ‘무한 문제’에서 자료 기반으로 풀어요.</p></div>
-      ${hist.length?`<div class="panel"><h3>지난 기록</h3>${ptsHTML(hist.slice(-6).reverse().map(h=>`${new Date(h.t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} · <b>${h.s}/30</b> · ${fmtTime(h.d)}`))}</div>`:""}`;
+    body.innerHTML=`<div class="panel"><div class="eyebrow">시험 그대로</div><h2>실전 60문항</h2>
+      <p class="lead">기출 60문항을 시험처럼 풉니다. 제출하기 전에는 정답을 보여 주지 않아요. 틀린 문제는 자동으로 ‘오답만’에 들어갑니다.</p>
+      <div class="row" style="margin-top:20px"><button class="btn pri" data-start="ratio">60문항 순서대로</button><button class="btn" data-start="random">60문항 섞어서</button></div>
+      <p class="hint" style="margin-top:14px">9·10·11주차 각 10 · 13주차 30(온라인 퀴즈 1~3교시). 12주차는 ‘무한 문제’에서 자료 기반으로 풀어요.</p></div>
+      ${hist.length?`<div class="panel"><h3>지난 기록</h3>${ptsHTML(hist.slice(-6).reverse().map(h=>`${new Date(h.t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} · <b>${h.s}/${h.n||30}</b> · ${fmtTime(h.d)}`))}</div>`:""}`;
     body.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>buildExam(b.dataset.start));
     return;
   }
@@ -1059,7 +1089,7 @@ function renderExam(){
   if(exam.submitted){ renderExamResult(qs); return; }
   const done=Object.keys(exam.ans).length;
   const head=document.createElement("div"); head.className="panel";
-  head.innerHTML=`<div class="qbar"><div><div class="eyebrow">실전 30 · 진행 중</div><div style="font-weight:900;font-size:1.1rem">답한 문항 ${done} / ${qs.length}</div></div>
+  head.innerHTML=`<div class="qbar"><div><div class="eyebrow">실전 60 · 진행 중</div><div style="font-weight:900;font-size:1.1rem">답한 문항 ${done} / ${qs.length}</div></div>
     <div style="text-align:right"><div class="eyebrow">경과</div><div class="score" id="exTime" style="font-size:1.05rem">${fmtTime(Date.now()-exam.start)}</div></div></div>`;
   body.appendChild(head);
   const gwrap=document.createElement("div"); gwrap.innerHTML=gridHTML(qs,exam.idx,q=>q.id in exam.ans?"done":""); body.appendChild(gwrap.firstElementChild);
@@ -1089,7 +1119,7 @@ function submitExam(){
   exam.submitted=true; exam.end=Date.now(); examConfirm=false;
   qs.forEach(q=>{ if(exam.ans[q.id]!==q.a) wrongs.add(q.id); });
   const s=qs.filter(q=>exam.ans[q.id]===q.a).length;
-  const hist=store.get("examHist",[]); hist.push({t:exam.end,s,d:exam.end-exam.start}); store.set("examHist",hist.slice(-20));
+  const hist=store.get("examHist",[]); hist.push({t:exam.end,s,n:exam.ids.length,d:exam.end-exam.start}); store.set("examHist",hist.slice(-20));
   saveExam(); saveQ(); window.scrollTo({top:0}); renderExam();
 }
 function renderExamResult(qs){
@@ -1098,11 +1128,11 @@ function renderExamResult(qs){
   const per=WEEKS.map(w=>{const g=qs.filter(q=>q.w===w.id);return {w,n:g.length,r:g.filter(q=>exam.ans[q.id]===q.a).length}}).filter(x=>x.n);
   const weak=per.filter(x=>x.r/x.n<.7).map(x=>x.w.no+"주차");
   const head=document.createElement("div"); head.className="panel";
-  head.innerHTML=`<div class="eyebrow">실전 30 결과 · ${fmtTime(exam.end-exam.start)} 걸림</div>
+  head.innerHTML=`<div class="eyebrow">실전 60 결과 · ${fmtTime(exam.end-exam.start)} 걸림</div>
     <div class="big" style="margin:10px 0 6px">${right}<small> / ${qs.length}</small></div>
     <p class="lead">틀린 문제는 아래에서 정답과 해설을 확인하세요.${weak.length?` 정답률 70% 미만 주차: <b>${weak.join(", ")}</b>.`:""}</p>
     <div class="wkscore">${per.map(x=>`<div>${x.w.no}주차<b>${x.r}/${x.n}</b></div>`).join("")}</div>
-    <div class="row" style="margin-top:20px"><button class="btn pri" data-new>새 실전 30 시작</button><button class="btn" data-wrong>오답만 다시 풀기</button><button class="btn blue" data-feed>틀린 개념 변형 문제 무한으로</button></div>`;
+    <div class="row" style="margin-top:20px"><button class="btn pri" data-new>새 실전 60 시작</button><button class="btn" data-wrong>오답만 다시 풀기</button><button class="btn blue" data-feed>틀린 개념 변형 문제 무한으로</button></div>`;
   body.appendChild(head);
   head.querySelector("[data-new]").onclick=()=>{exam=null;saveExam();renderExam()};
   head.querySelector("[data-feed]").onclick=()=>goFeed(WEEKS.map(w=>w.id),"wrong");
@@ -1212,9 +1242,9 @@ ${ORIG[q.w]||""}
 ${q.o.map((o,i)=>`${i+1}. ${o}`).join("\n")}
 정답: ${q.a+1}번
 학생이 고른 답: ${picked===undefined?"안 풂":(picked+1)+"번"}
-${q.warn?"참고(수업 자료와 충돌 가능): "+q.warn:""}
+${q.warn?"참고(수업 주의 가능): "+q.warn:""}
 
-시험은 기말 객관식 종합본 30문항(9~11주차)이 그대로 또는 표현만 바뀌어 나오고, 12·13주차는 수업 자료에서 나온다. 실전에서 바로 맞히는 데 집중해라.
+시험은 기말 객관식 종합본 30문항(9~11주차)과 13주차 온라인 퀴즈 30문항이 그대로 또는 표현만 바뀌어 나오고, 12주차는 수업 자료(1·2교시)에서 나온다. 실전에서 바로 맞히는 데 집중해라.
 한국어로 아래 형식, 전체 3줄 이내:
 - 정답 근거: 한 문장
 ${picked!==undefined&&picked!==q.a?"- 고른 답이 틀린 이유: 한 문장\n":""}- 단서: 이 키워드가 보이면 정답 (한 줄)
@@ -1252,7 +1282,7 @@ function feedPrompt(){
     wrong:"아래는 학생이 틀린 기출이다. 이 개념들을 각도를 바꿔 다시 묻는 변형 문제를 만들어라. 학생이 헷갈린 보기와 정답을 구별하게 하는 문제를 우선한다.",
     new:"수업 자료에서 기출이 아직 다루지 않은 사실과 개념으로 새 문제를 만들되, 기출 문체를 따른다."
   }[mode];
-  return `너는 대학 1학년 '만화미술사' 기말고사 대비 출제자다. 실제 시험 객관식은 기말 객관식 종합본 30문항(9~11주차)이 그대로 또는 표현만 바뀌어 나오고, 12·13주차는 수업 자료에서 나온다. 그래서 실전 대비가 목적이다.
+  return `너는 대학 1학년 '만화미술사' 기말고사 대비 출제자다. 실제 시험 객관식은 기말 객관식 종합본 30문항(9~11주차)과 13주차 온라인 퀴즈 30문항이 그대로 또는 표현만 바뀌어 나오고, 12주차는 수업 자료(1·2교시)에서 나온다. 그래서 실전 대비가 목적이다.
 
 이번 출제 방식: ${how}
 난이도: ${lvl}.
@@ -1502,7 +1532,7 @@ function renderOrig(){
     <span class="onote">${keys.length?(keys.length>=6?"원본 전체를 같이 읽어요 (느리고 비용 큼)":keys.map(k=>ORIG_NAME[k]).join(", ")+"을 같이 읽어요"):"요약만 보고 답해요"}</span>`;
   bar.querySelectorAll("[data-om]").forEach(b=>b.onclick=()=>{origMode=b.dataset.om;store.set("origMode",origMode);renderOrig()});
 }
-const CHAT_RULES = (question)=>{ const keys=origKeys(question); const full=keys.length>=6; return `너는 '만화미술사' 수업 조교다. 학생이 내일 기말고사라 벼락치기 중이다. 객관식은 기말 객관식 종합본 30문항(9~11주차)이 그대로 또는 표현만 바뀌어 나오고, 12·13주차는 수업 자료에서 나온다. 그래서 답은 늘 "시험에 어떻게 나오고 어떻게 맞히는지"로 연결한다.
+const CHAT_RULES = (question)=>{ const keys=origKeys(question); const full=keys.length>=6; return `너는 '만화미술사' 수업 조교다. 학생이 내일 기말고사라 벼락치기 중이다. 객관식은 기말 객관식 종합본 30문항(9~11주차)과 13주차 온라인 퀴즈 30문항이 그대로 또는 표현만 바뀌어 나오고, 12주차는 수업 자료(1·2교시)에서 나온다. 그래서 답은 늘 "시험에 어떻게 나오고 어떻게 맞히는지"로 연결한다.
 아래 수업 자료와 원본만 근거로 답한다. 자료에 없는 내용이면 "수업 자료에 없는 내용"이라고만 하고 보충하지 않는다. 가능하면 원본의 문장 표현을 그대로 쓴다.
 답하는 방식(꼭 지킬 것):
 - 인사, 자기소개, 공부 전략 안내, 규칙 되풀이, "어떻게 도와드릴까요" 같은 말은 절대 쓰지 않는다.
